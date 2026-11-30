@@ -7,5 +7,10 @@ kramdown:
   input: GFM
   hard_wrap: false
 
+exclude:
+  - old
+  - README.md
+
 header_pages:
   - index.md
+  - frontend/css/index-css.md
