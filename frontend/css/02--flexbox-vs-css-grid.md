@@ -1,3 +1,7 @@
+---
+title: "CSS — Core Styling & Architecture"
+---
+
 Updated: 2026-11-30
 
 Goal: Choose between content-driven 1D alignment and track-driven 2D layout.

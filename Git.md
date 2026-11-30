@@ -250,7 +250,7 @@ Create an empty repository on your **personal GitHub account (`raconobe@gmail.co
 Bash
 
 ```
-git remote add origin git@github.com-raco:YOUR_RACO_USERNAME/YOUR_REPO_NAME.git
+git remote add origin git@github.com-raco:raconobe/web-development-md-vault.git
 git remote -v
 ```
 

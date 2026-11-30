@@ -1,3 +1,7 @@
+---
+title: "CSS — Core Styling & Architecture"
+---
+
 Updated: 2026-11-30
 
 Goal: Combine Composition, Utilities, a Block, and a data-* Exception in one minimal component.
