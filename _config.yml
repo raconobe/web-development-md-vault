@@ -2,3 +2,10 @@ title: Web Development Markdown Vault
 description: Notes, guides, and reference material for web development
 theme: minima
 markdown: kramdown
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+header_pages:
+  - index.md
