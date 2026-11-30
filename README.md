@@ -1,4 +1,17 @@
+---
+title: "Web Development MD Vault"
+---
 
+# Web Development MD Vault
+
+Reference notes, CUBE CSS methodology, and living tutorials.
+
+## Topics
+
+* [CSS — Core Styling & Architecture](./frontend/css/index.md)
+  * [Official Resources](./frontend/css/official-resources.md)
+  * [Methodology (CUBE CSS)](./frontend/css/methodology.md)
+  * [Tutorials (Living Log)](./frontend/css/tutorials.md)
 
 
 --- title: "Web Development MD Vault" ---
@@ -8,15 +21,4 @@
        width="130">
 </p>
 
-
-# Web Development MD Vault
-
-Reference notes, CUBE CSS methodology, and living tutorials.
-
-
-## Topics
-
-* [CSS — Core Styling & Architecture](./frontend/css/)
-  * [Official Resources](./frontend/css/official-resources.md)
-  * [Methodology (CUBE CSS)](./frontend/css/methodology.md)
-  * [Tutorials (Living Log)](./frontend/css/tutorials.md)
+ 
