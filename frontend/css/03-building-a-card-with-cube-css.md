@@ -29,4 +29,4 @@ Key Takeaway: Keeping .flow separate from .card lets you reuse the spacing utili
 ### Verification Steps
 1. Create the three new files (`official-resources.md`, `methodology.md`, `tutorials.md`) inside `web-development/frontend/css/` alongside `index.md`.
 2. Open `index.md` in MarkEdit and verify that the CSS logo renders inline at the top and all three relative links (`./official-resources.md`, `./methodology.md`, `./tutorials.md`) open their respective files.
-3. Click the `[← Back to CSS Hub](./index.md)` link inside each sub-file to confirm round-trip navigation works cleanly.
+3. Click the `[← Back to CSS Hub](./index-css.md)` link inside each sub-file to confirm round-trip navigation works cleanly.

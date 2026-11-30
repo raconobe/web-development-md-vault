@@ -21,7 +21,7 @@ tags: ["css", "frontend", "cube-css", "tutorials"]
 
 ## Navigation
 
-* **[01 — Official Resources](./css-fficial-resources.md)**  
+* **[01 — Official Resources](./css-official-resources.md)**  
   Canonical specifications, browser references, and authoritative guides.
 * **[02 — Methodology (CUBE CSS)](./css-methodology.md)**  
   Architecture rules for Composition, Utilities, Blocks, and Exceptions.

@@ -4,7 +4,7 @@ title: "CSS — Core Styling & Architecture"
 
 # <img src="../../assets/images/logo.svg" alt="CSS Logo" width="24" align="left" style="margin-right: 10px; margin-top: 3px;" /> Tutorials — CSS Living Log
 
-[← Back to CSS Hub](./index.md)
+[← Back to CSS Hub](./index-css.md)
 
 ---
 
