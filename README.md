@@ -1,9 +1,7 @@
 
 
 
----
-title: "Web Development MD Vault"
----
+--- title: "Web Development MD Vault" ---
 <p align="right">
   <img src="assets/images/logo.svg"
        alt="Web Development Logo"

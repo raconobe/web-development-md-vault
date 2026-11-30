@@ -162,17 +162,7 @@ git config user.email "work@company.com"
 
 * **Verification:** Run `git remote -v && git config --list --local` inside each repository to confirm the custom `git@github-personal:` or `git@github-work:` remote URL and matching local `user.email`.
 
-
-
-
-
 ----
-
-
-
-
-
- 
 
 ### Step 1: Confirm Your Current Path & Initialize Git
 
@@ -204,10 +194,6 @@ git config --local user.email
  git config user.name "Project Vault RACO"
  git config user.email "raconobe@gmail.com"
 ```
-
-
-
-
 
 - **Verification:** Both commands print `Project Vault RACO` and `raconobe@gmail.com`.
 
@@ -271,3 +257,24 @@ git push -u origin main
 - **Verification:** Run `git status` (it should say `Your branch is up to date with 'origin/main'.`) and refresh your repository page on GitHub to verify all folders and Markdown files are uploaded.
 
 What is the exact GitHub `username/repo` name you want to push to under `github.com-raco`?
+
+
+
+
+
+
+
+### 3. Commit, Push, and Verify the Live URLs
+
+In your terminal inside `~/Desktop/web-development`, stage, commit, and push your changes:
+
+Bash
+
+```
+git status
+git add .
+git commit -m "Add root vault index, front matter, and CSS hub pages"
+git push
+```
+
+Then verify in two steps:
