@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
-    <img alt="Web Development MD Vault Logo" src="img/log.png" width="120" height="120" style="max-width: 100%; height: auto; object-fit: contain;">
+    <img alt="Web Development MD Vault Logo" src="logos/log.png" width="320" height="320" style="max-width: 100%; height: auto; object-fit: contain;">
   </a>
 </p>
 
@@ -42,13 +42,13 @@ Each technology in this vault is organized into two linked Markdown files:
 
 | Logo                                                                             | Technology     | Reference Index                      | Tutorials & Docs                             | Focus Area                                                       |
 |:--------------------------------------------------------------------------------:|:-------------- |:------------------------------------ |:-------------------------------------------- |:---------------------------------------------------------------- |
-| <img src="img/HTML_logo.svg" alt="HTML Logo" width="40" height="40">             | **HTML**       | [Index_html.md](./Index_html.md)     | [HTML_tutorials.md](./HTML_tutorials.md)     | Semantic markup, structure, forms, and accessibility             |
-| <img src="img/CSS_logo.svg" alt="CSS Logo" width="40" height="40">               | **CSS**        | [Index_css.md](./Index_css.md)       | [CSS_tutorials.md](./CSS_tutorials.md)       | Cascade, Grid, Flexbox, variables, and responsive layout         |
-| <img src="img/JavaScript_logo.svg" alt="JavaScript Logo" width="40" height="40"> | **JavaScript** | [Index_js.md](./Index_js.md)         | [JS_tutorials.md](./JS_tutorials.md)         | Core language patterns, DOM APIs, async code, and runtimes       |
-| <img src="img/TypeScript_logo.svg" alt="TypeScript Logo" width="40" height="40"> | **TypeScript** | [Index_ts.md](./Index_ts.md)         | [TS_tutorials.md](./TS_tutorials.md)         | Static typing, type inference, narrowing, and compiler setup     |
-| <img src="img/PHP_logo.svg" alt="PHP Logo" width="40" height="40">               | **PHP**        | [Index_php.md](./Index_php.md)       | [PHP_tutorials.md](./PHP_tutorials.md)       | Server-side scripting, CLI execution, and backend endpoints      |
-| <img src="img/Linux_logo.svg" alt="Linux Logo" width="40" height="40">           | **Linux**      | [Index_linux.md](./Index_linux.md)   | [Linux_tutorials.md](./Linux_tutorials.md)   | Shell workflows, scripting, file sync, and system administration |
-| <img src="img/Python_logo.svg" alt="Python Logo" width="40" height="40">         | **Python**     | [Index_python.md](./Index_python.md) | [Python_tutorials.md](./Python_tutorials.md) | Python 3 scripting, standard library, and virtual environments   |
+| <img src="logos/HTML-logo.svg" alt="HTML Logo" width="40" height="40">             | **HTML**       | [Index_html.md](.01-frontend/Index_html.md)     | [HTML_tutorials.md](./HTML_tutorials.md)     | Semantic markup, structure, forms, and accessibility             |
+| <img src="logos/CSS-logo.svg" alt="CSS Logo" width="40" height="40">               | **CSS**        | [Index_css.md](.01-frontend/Index_css.md)       | [CSS_tutorials.md](./CSS_tutorials.md)       | Cascade, Grid, Flexbox, variables, and responsive layout         |
+| <img src="logos/JS-logo.png" alt="JavaScript Logo" width="40" height="40"> | **JavaScript** | [Index_js.md](.01-frontend/Index_js.md)         | [JS_tutorials.md](./JS_tutorials.md)         | Core language patterns, DOM APIs, async code, and runtimes       |
+| <img src="logos/TS-logo.svg" alt="TypeScript Logo" width="40" height="40"> | **TypeScript** | [Index_ts.md](.01-frontend/Index_ts.md)         | [TS_tutorials.md](./TS_tutorials.md)         | Static typing, type inference, narrowing, and compiler setup     |
+| <img src="logos/PHP-logo.png" alt="PHP Logo" width="40" height="40">               | **PHP**        | [Index_php.md](.01-frontend/Index_php.md)       | [PHP_tutorials.md](./PHP_tutorials.md)       | Server-side scripting, CLI execution, and backend endpoints      |
+| <img src="logos/linux-logo.png" alt="Linux Logo" width="40" height="40">           | **Linux**      | [Index_linux.md](.01-frontend/Index_linux.md)   | [Linux_tutorials.md](./Linux_tutorials.md)   | Shell workflows, scripting, file sync, and system administration |
+| <img src="logos/Python-logo.svg" alt="Python Logo" width="40" height="40">         | **Python**     | [Index_python.md](.01-frontend/Index_python.md) | [Python_tutorials.md](./Python_tutorials.md) | Python 3 scripting, standard library, and virtual environments   |
 
 [Back to Top](#table-of-contents)
 
