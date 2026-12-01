@@ -18,12 +18,6 @@
 l
 ---
 
-
-
-
-
-
-
 2. Centered (Width & Height Adjustable)
 
 <p align="center">
@@ -39,3 +33,18 @@ l
 <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
   <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="120" height="120" style="float: right; max-width: 100%; width: 120px; height: 120px; object-fit: contain;">
 </a>
+
+-----
+
+<p align="center">
+  <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+    <img alt="JavaScript Logo" src="img/JS_logo.svg" width="120" style="max-width: 100%; height: auto;">
+  </a>
+</p>
+-----
+
+<p align="center">
+  <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+    <img alt="JavaScript Logo" src="img/JS_logo.svg" width="120" style="max-width: 100%; height: auto;">
+  </a>
+</p>

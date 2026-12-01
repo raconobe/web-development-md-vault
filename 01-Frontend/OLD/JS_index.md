@@ -4,8 +4,11 @@ Index_js.md
   <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
 <p align="center">
   <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
-    <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="120" style="max-width: 100%; height: auto; border-radius: 0 22px 22px 22px;">
+   <p align="center">
+  <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+    <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="200" height="200" style="display: block; margin: 0 auto; max-width: 100%; width: 120px; height: 120px; object-fit: contain;">
   </a>
+</p>
 </p>
   </a>
 </p>
@@ -41,9 +44,7 @@ Each tool entry in this vault follows a consistent structure:
 
 ## Resources
 
-* **Full Tutorials Index:** Browse all step-by-step JavaScript guides on the [JavaScript Tutorials Page](./tutorials.md).
+* **Full Tutorials Index:** Browse all step-by-step JavaScript guides on the [JavaScript Tutorials Page](./JS_tutorials.md).
 * **Repository Overview:** Return to the main vault index at [raconobe/web-development-md-vault](https://github.com/raconobe/web-development-md-vault).
 
 ---
-
-
