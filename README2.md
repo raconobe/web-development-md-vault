@@ -78,12 +78,22 @@ JavaScript notes, setup steps, and links to full tutorials for `raconobe/web-dev
   </tr>
 </table>
 
+### Complete Command to Run
 
+Inside your repository directory (`~/Desktop/web-development-md-vault`), run:
 
+Bash
 
+```
+git add . && git commit -m "-" && git push
+```
 
+---
 
-
-
+<p align="center">
+  <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+    <img alt="JavaScript Notes - Modules | DOM | Async Patterns" src="img/JavaScript_logo.svg" width="220" style="max-width: 100%; height: auto;">
+  </a>
+</p>
 
 
