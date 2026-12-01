@@ -97,13 +97,9 @@ Backend:
 
 - [Beginner's Series to: Node.js](https://learn.microsoft.com/en-us/shows/beginners-series-to-nodejs/)
 
-
-
 Beginers Fundamentals 
 
 - [Javascript Fundamentals: Development for Absolute Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/javascript-fundamentals-development-for-absolute-beginners/)
-
-
 
 Intermidia JS
 
@@ -131,10 +127,6 @@ Intermidia JS
 
 [Learn the basics of web accessibility - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/web-development-101-accessibility/)
 
-
-
-
-
 OTROS
 
 [Microsoft Edge Web Summit 2015 | Microsoft Learn](https://learn.microsoft.com/en-us/shows/webplatformsummit-2015/)
@@ -147,6 +139,8 @@ OTROS
 
 [Microsoft Edge Web Summit 2015 | Microsoft Learn](https://learn.microsoft.com/en-us/shows/webplatformsummit-2015/)
 
+[AI Agents for Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/)
+
 
 
 
@@ -157,4 +151,38 @@ OTROS
 
 [Back to Top
 
+
+
+
+
+JS BOOKS
+
+[Eloquent JavaScript](https://eloquentjavascript.net/index.html)
+
+
+
+Documentation Oficial 
+
+[Page Regions | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/page-structure/regions/)
+
+
+
+VS code Online
+
+[Plunker](https://plnkr.co/about/features)
+
+
+
+
+
+Cursos de Universidades
+
+[Full stack open](https://fullstackopen.com/en/#course-contents)
+
 ----
+
+logo
+
+https://www.w3.org/html/logo/downloads/HTML5_Logo.svg
+
+[An Official* Logo for HTML—zachleat.com](https://www.zachleat.com/web/html-logo/)
