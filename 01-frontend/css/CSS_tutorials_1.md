@@ -87,7 +87,9 @@ Framework:
 
 - VueJS: [Beginner's Series: Vue.js Microsoft Learn and Video Series](https://techcommunity.microsoft.com/blog/educatordeveloperblog/beginners-series-vue-js-microsoft-learn-and-video-series/2574767)
 
+- [Beginner's Series to: Vue.js | Microsoft Learn](https://learn.microsoft.com/en-us/shows/beginners-series-to-vuejs/)
 
+- [Beginner's Series to: Vue.js | Microsoft Learn](https://learn.microsoft.com/en-us/shows/beginners-series-to-vuejs/)
 
 ### Web Development Javascript Frameworks
 
@@ -97,11 +99,61 @@ Backend:
 
 
 
+Beginers Fundamentals 
 
+- [Javascript Fundamentals: Development for Absolute Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/javascript-fundamentals-development-for-absolute-beginners/)
+
+
+
+Intermidia JS
+
+- [Beginner's Series to: JavaScript | Microsoft Learn](https://learn.microsoft.com/en-us/shows/beginners-series-to-javascript/)
+
+- [Beginner's Series to: JavaScript | Microsoft Learn](https://learn.microsoft.com/en-us/shows/beginners-series-to-javascript/)
+
+- [Developing HTML 5 Apps Jump Start | Microsoft Learn](https://learn.microsoft.com/en-us/shows/developing-html-5-apps-jump-start/)
+
+- [Python for Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/intro-to-python-development/)
 
 ### Fundamentals HTML & CSS
 
 - [HTML5 & CSS3 Fundamentals: Development for Absolute Beginners](https://learn.microsoft.com/en-us/shows/html5-css3-fundamentals-development-for-absolute-beginners/)
+
+- [Build web pages with HTML and CSS for beginners - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/build-web-pages-html-css-for-beginners/)
+
+- [Build your First HTML Webpage - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/build-first-html-webpage/)
+
+- [Build web pages with HTML and CSS for beginners - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/build-web-pages-html-css-for-beginners/)
+
+- [Build your First HTML Webpage - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/build-first-html-webpage/)
+
+- [Build web pages with HTML and CSS for beginners - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/build-web-pages-html-css-for-beginners/)
+
+[Learn the basics of web accessibility - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/web-development-101-accessibility/)
+
+
+
+
+
+OTROS
+
+[Microsoft Edge Web Summit 2015 | Microsoft Learn](https://learn.microsoft.com/en-us/shows/webplatformsummit-2015/)
+
+[Front-end Web Development with .NET for Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/frontend-web-development-with-dotnet-for-beginners/)
+
+[Front-end Web Development with .NET for Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/frontend-web-development-with-dotnet-for-beginners/)
+
+[Front-end Web Development with .NET for Beginners | Microsoft Learn](https://learn.microsoft.com/en-us/shows/frontend-web-development-with-dotnet-for-beginners/)
+
+[Microsoft Edge Web Summit 2015 | Microsoft Learn](https://learn.microsoft.com/en-us/shows/webplatformsummit-2015/)
+
+
+
+
+
+
+
+
 
 [Back to Top
 
