@@ -96,4 +96,12 @@ git add . && git commit -m "-" && git push
   </a>
 </p>
 
+<p align="center">
+  <strong>JavaScript — Tool &amp; Reference Index</strong>
+</p>
+
+<p align="center">
+  Quick-reference guides for JavaScript runtimes, build tools, and core language patterns.
+</p>
+
 
