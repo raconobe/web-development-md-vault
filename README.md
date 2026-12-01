@@ -47,8 +47,8 @@ Each technology in this vault is organized into two linked Markdown files:
 | <img src="logos/JS-logo.png" alt="JavaScript Logo" width="40" height="40"> | **JavaScript** | [Index_js.md](./01-frontend/JS/index_js.md)         | [JS_tutorials.md](./JS_tutorials.md)         | Core language patterns, DOM APIs, async code, and runtimes       |
 | <img src="logos/TS-logo.svg" alt="TypeScript Logo" width="40" height="40"> | **TypeScript** | [Index_ts.md](./01-frontend/TS/index_ts.md)         | [TS_tutorials.md](./TS_tutorials.md)         | Static typing, type inference, narrowing, and compiler setup     |
 | <img src="logos/PHP-logo.png" alt="PHP Logo" width="40" height="40">               | **PHP**        | [Index_php.md](./01-frontend/PHP/index_php.md)       | [PHP_tutorials.md](./PHP_tutorials.md)       | Server-side scripting, CLI execution, and backend endpoints      |
-| <img src="logos/linux-logo.png" alt="Linux Logo" width="40" height="40">           | **Linux**      | [Index_linux.md](./01-frontend/LINUX/index_linux.md)   | [Linux_tutorials.md](./Linux_tutorials.md)   | Shell workflows, scripting, file sync, and system administration |
-| <img src="logos/Python-logo.svg" alt="Python Logo" width="40" height="40">         | **Python**     | [Index_python.md](./01-frontend/PHYTHON/index_python.md) | [Python_tutorials.md](./Python_tutorials.md) | Python 3 scripting, standard library, and virtual environments   |
+| <img src="logos/linux-logo.png" alt="Linux Logo" width="40" height="40">           | **Linux**      | [Index_linux.md](./01-frontend/linux/index_linux.md)   | [Linux_tutorials.md](./Linux_tutorials.md)   | Shell workflows, scripting, file sync, and system administration |
+| <img src="logos/Python-logo.svg" alt="Python Logo" width="40" height="40">         | **Python**     | [Index_python.md](./01-frontend/phython/index_python.md) | [Python_tutorials.md](./Python_tutorials.md) | Python 3 scripting, standard library, and virtual environments   |
 
 [Back to Top](#table-of-contents)
 
