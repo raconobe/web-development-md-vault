@@ -38,4 +38,52 @@ Each tool entry in this vault follows a consistent structure:
 * **Full Tutorials Index:** Browse all step-by-step JavaScript guides on the [JavaScript Tutorials Page](./tutorials.md).
 * **Repository Overview:** Return to the main vault index at [raconobe/web-development-md-vault](https://github.com/raconobe/web-development-md-vault).
 
+---
+
+<a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+  <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="120" style="float: left; max-width: 100%; height: auto;">
+</a>
+
+JavaScript notes, setup steps, and links to full tutorials for `raconobe/web-development-md-vault`.
+
+---
+
+<p align="center">
+  <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+    <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="120" style="max-width: 100%; height: auto;">
+  </a>
+</p>
+
+---
+
+<a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+  <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="120" style="float: right; max-width: 100%; height: auto;">
+</a>
+
+JavaScript notes, setup steps, and links to full tutorials for `raconobe/web-development-md-vault`.
+
+---
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="140">
+      <a href="https://github.com/raconobe/web-development-md-vault" target="_blank" rel="noopener noreferrer">
+        <img alt="JavaScript Logo" src="img/JavaScript_logo.svg" width="120" style="max-width: 100%; height: auto;">
+      </a>
+    </td>
+    <td valign="middle">
+      <strong>JavaScript Tools &amp; References</strong><br>
+      Concise setup notes, tooling guides, and links to full tutorials in <code>raconobe/web-development-md-vault</code>.
+    </td>
+  </tr>
+</table>
+
+
+
+
+
+
+
+
+
 
