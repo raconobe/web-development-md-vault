@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <strong>A library for Web Development Tools</strong>
+  <strong>JavaScript - Tool Index</strong>
 </p>
 
 <p align="center">
-  Structured Markdown tutorials, setup guides, and reference notes for modern web development workflows.
+  Concise reference notes and entry points for JavaScript tools, runtimes, and build workflows.
 </p>
 
 <p align="center">
@@ -20,3 +20,22 @@
 </p>
 
 ---
+
+## Official Documentation
+
+For language specifications and standard built-in APIs, see [MDN Web Docs - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and the [TC39 ECMAScript Specification](https://tc39.es/ecma262/).
+
+## Methodology
+
+Each tool entry in this vault follows a consistent structure:
+
+* **Core Role:** What problem the tool solves in a JavaScript workflow.
+* **Setup & Execution:** Minimal installation, configuration, and CLI commands.
+* **Step-by-Step Guides:** Full tutorials linked on the dedicated index page.
+
+## Resources
+
+* **Full Tutorials Index:** Browse all step-by-step JavaScript guides on the [JavaScript Tutorials Page](./tutorials.md).
+* **Repository Overview:** Return to the main vault index at [raconobe/web-development-md-vault](https://github.com/raconobe/web-development-md-vault).
+
+
