@@ -57,6 +57,8 @@ This index organizes free and open learning material for **CSS** into official d
 
 [Back to Top](#table-of-contents)
 
+---
+
 ## Web Tutorials
 
 ### MDN CSS Reference Links
@@ -65,6 +67,8 @@ This index organizes free and open learning material for **CSS** into official d
 
 [Back to Top](#table-of-contents)
 
+---
+
 ## YouTube Tutorials
 
 ### Video Walkthroughs
@@ -72,3 +76,25 @@ This index organizes free and open learning material for **CSS** into official d
 - Add verified CSS video tutorial URLs here as you curate them.
 
 [Back to Top](#table-of-contents)
+
+---
+
+
+
+## Microsoft  Tutorials
+
+### Web Development
+
+- Vue.js: Vue was designed to allow developers to create a user interface by adding a set of custom HTML attributes that connect software components with data.
+
+     - [Beginner's Series: Vue.js Microsoft Learn and Video Series(https://techcommunity.microsoft.com/blog/educatordeveloperblog/beginners-series-vue-js-microsoft-learn-and-video-series/2574767)
+
+
+
+[Back to Top
+
+
+
+
+
+----
