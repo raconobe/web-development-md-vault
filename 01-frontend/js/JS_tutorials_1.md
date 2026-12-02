@@ -47,17 +47,7 @@ This index organizes free and open learning material for **JavaScript** into off
 
 [Back to Top](#table-of-contents)
 
-
-
-
-
-
-
-
-
 ----
-
-
 
 [The Modern JavaScript Tutorial](https://javascript.info/)
 
@@ -75,8 +65,6 @@ This index organizes free and open learning material for **JavaScript** into off
 
 [GitHub - adampresley/sublime-view-in-browser: Open the contents of your current view/tab in a web browser · GitHub](https://github.com/adampresley/sublime-view-in-browser)
 
-
-
 [Mago Acadêmico - DEV Community](https://dev.to/magoacademico)
 
 [TypeScript Tutorial | Learn TypeScript for JavaScript Programmers - Tpoint Tech](https://www.tpointtech.com/typescript-tutorial)
@@ -89,53 +77,31 @@ This index organizes free and open learning material for **JavaScript** into off
 
 [Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine](https://archive.org/search?query=subject%3A%22JavaScript%22)
 
-
-
 [HTML For Beginners The Easy Way: Start Learning HTML & CSS Today »](https://html.com/)
 
 [Recommended Reading - Impressive Webs](https://www.impressivewebs.com/recommended-reading/)
 
 [🚀 10 books to achieve Javascript mastery 👨‍💻 - DEV Community](https://dev.to/novu/10-books-to-achieve-javascript-mastery-3dbj)
 
-
-
 https://www.amazon.com/Functional-JavaScript-Introducing-Programming-Underscore-js/dp/1449360726
-
-
 
 https://www.amazon.com/JavaScript-Definitive-Guide-David-Flanagan/dp/1491952024
 
-
-
 [Learning JavaScript Design Patterns](https://patterns.addy.ie/)
 
-
-
 https://www.amazon.com/Effective-JavaScript-Specific-Software-Development/dp/0321812182
-
-
 
 https://www.amazon.com/High-Performance-JavaScript-Nicholas-Zakas/dp/059680279X
 
 [TypeScript Tutorial(Part2) - DEV Community](https://dev.to/bralexsvg/typescript-tutorialpart2-49na)
 
-
-
-
-
 [Typescript tutorial for Javascript developers - DEV Community](https://dev.to/sergchr/typescript-tutorial-for-javascript-developers-man)
 
 [TypeScript Tutorial For Beginners: The Missing Guide - Part 3 - DEV Community](https://dev.to/valentinogagliardi/typescript-tutorial-for-beginners-the-missing-guide-part-3-47ml)
 
-
-
 [TypeScript Tutorial For Beginners: Your Friendly Guide](https://www.valentinog.com/blog/typescript/#typescript-tutorial-for-beginners%3A-typescript-in-action)
 
-
-
 [JSON files download with the anchor download attribute](https://www.valentinog.com/blog/link-download/)
-
-
 
 MARCKDOWN
 
@@ -143,25 +109,15 @@ MARCKDOWN
 
 [Getting started with the Documentation Theme for Jekyll | Jekyll theme for documentation](https://idratherbewriting.com/documentation-theme-jekyll/index.html)
 
-
-
 [Jekyll LibDoc - Jamstack Themes](https://jamstackthemes.dev/demo/theme/jekyll-libdoc/)
 
-
-
 [Configuration](https://olivier3lanc.me/Jekyll-LibDoc/libdoc-config.html#playground)
-
-
 
 [GitHub - olivier3lanc/Jekyll-LibDoc: A Jekyll documentation theme with built-in search and playground · GitHub](https://github.com/olivier3lanc/Jekyll-LibDoc)
 
 [./content/creating-content/posts/minimal-post.md](https://eleventy-libdoc.netlify.app/content/creating-content/posts/minimal-post/)
 
 [GitHub - planetjekyll/awesome-jekyll-themes: A collection of awesome (gem-packaged) Jekyll themes - Add your theme! · GitHub](https://github.com/planetjekyll/awesome-jekyll-themes)
-
-
-
-
 
 https://github.com/henrythemes/jekyll-book-theme/blob/master/index.html
 
@@ -173,13 +129,7 @@ https://guidest.com/markdown/documentation/
 
 [GitHub - groepl/Obsidian-Templates: A repository containing templates and scripts for #Obsidian to support the #Zettelkasten method for note-taking. · GitHub](https://github.com/groepl/Obsidian-Templates)
 
-
-
 [GitHub - zkamvar/notes-template: A template for notes written in markdown and rendered to html, pdf, and docx with pandoc · GitHub](https://github.com/zkamvar/notes-template)
-
-
-
-
 
 TEMPLATES
 
@@ -189,11 +139,7 @@ TEMPLATES
 
 [Introduction | templ docs](https://templ.guide/)
 
-
-
 ---
-
-
 
 https://www.youtube.com/@DaveGrayTeachesCode/playlists
 
@@ -201,41 +147,19 @@ https://www.youtube.com/@ColtSteeleCode
 
 https://onlinelibrary.wiley.com/doi/10.1002/9781118722176.ch8
 
-
-
-
-
-
-
 JEY KILL TEMPLATE
 
 [About · Hyde](https://hyde.getpoole.com/about/)
 
-
-
-
-
 REPOSITORIOSSS
-
-
 
 [GitHub - kpyszkowski/kpyszkowski · GitHub](https://github.com/kpyszkowski/kpyszkowski)
 
 [GitHub - shashankkatte/ts-playground: :computer: Opensource and free resource to learn and practice TypeScript skills. Tutorials, code snippets and sample applications. · GitHub](https://github.com/shashankkatte/ts-playground)
 
-
-
-
-
 [GitHub - shashankkatte/ts-playground: :computer: Opensource and free resource to learn and practice TypeScript skills. Tutorials, code snippets and sample applications. · GitHub](https://github.com/shashankkatte/ts-playground)
 
-
-
 [Mukesh otwani - YouTube](https://www.youtube.com/@Mukeshotwani/courses)
-
-
-
-
 
 JavaScript Callbacks and Event Listeners Explained | Inside JavaScript Ep 14
 Before You Merge
@@ -246,21 +170,11 @@ Before You Merge
 
 https://www.youtube.com/watch?v=bicnHRGo68w
 
-
-
 https://www.youtube.com/@MagoAcademico/playlists
-
-
 
 https://www.youtube.com/@ThePrimeTimeagen/playlists
 
-
-
-
-
 https://www.youtube.com/@KevinPowell
-
-
 
 LOGOS IMPORTANTES
 
@@ -268,19 +182,9 @@ LOGOS IMPORTANTES
 
 [cssdb/README.md at main · csstools/cssdb · GitHub](https://github.com/csstools/cssdb/blob/main/README.md)
 
-
-
-
-
-
-
-
-
 https://unocss.dev/interactive/
 
 [Atomizer | An unopinionated CSS utility library for modern websites.](https://acss-io.github.io/atomizer/)
-
-
 
 [TACHYONS - Css Toolkit](https://tachyons.io/)
 
@@ -292,25 +196,9 @@ https://unocss.dev/interactive/
 
 https://medium.com/swlh/better-ways-to-organise-css-properties-9a066e7ded62
 
-
-
-
-
 https://spring.io/
 
-
-
-
-
-
-
-
-
-
-
 ----
-
-
 
 Links  del 01-12-26
 
@@ -628,76 +516,6 @@ https://github.com/covuworie/typescript-dom-crash-course/tree/master/part-4-fina
 
 https://learn.programmingline.com/learn/ts/ts-dom-typing
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Books
 
 Right, he doesn't cover it at all. Here are the best **free** alternatives that do:
@@ -713,37 +531,9 @@ Right, he doesn't cover it at all. Here are the best **free** alternatives that 
 
 **My suggestion:** start with **javascript.info** (it's well-structured and goes from basic to advanced), then do a few **JavaScript 30** projects to practice. If you want a deeper read, **DOM Enlightenment** is the go-to.
 
-
-
 [The JavaScript DOM Manipulation Handbook](https://www.freecodecamp.org/news/the-javascript-dom-manipulation-handbook/)
 
-
-
-
-
 [GitHub - getify/You-Dont-Know-JS: A book series (2 published editions) on the JS language. · GitHub](https://github.com/getify/You-Dont-Know-JS)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Date: 02.12.2026
 
@@ -759,17 +549,9 @@ Node.js and Express.js - Full Course
 freeCodeCamp.org
 freeCodeCamp.org
 
-
-
-
-
 PHP
 
 [Dr. Chuck Online - Free Courses in Technology and Programming](https://online.dr-chuck.com/)
-
-
-
-
 
 FP
 
@@ -778,10 +560,6 @@ FP
 [Installation Instructions - Install - 
 Flight PHP Framework](https://docs.flightphp.com/en/v3/install)[Installation Instructions - Install - 
 Flight PHP Framework](https://docs.flightphp.com/en/v3/install)
-
-
-
-
 
 Tutoriales CRUD
 
@@ -805,8 +583,6 @@ Aquí tienes los canales y repositorios que coinciden con ese perfil (desarrolla
 
 Si alguno de estos nombres (como **Urian Viera**) te suena, dime y buscamos directamente su canal de YouTube o los repositorios específicos de CRUD en PHP y Node.js.
 
-
-
 https://www.youtube.com/@JePaFeDev
 
 [crud-nodejs · GitHub Topics · GitHub](https://github.com/topics/crud-nodejs)
@@ -821,35 +597,21 @@ https://www.youtube.com/@marcodtec
 
 [ErickRV19 (Erick) · GitHub](https://github.com/ErickRV19)
 
-
-
-
-
 CRUDDDDDDD ESTE JS + PHP
 
 [urian121 (URIAN VIERA) · GitHub](https://github.com/urian121)
 
 [urian121 (URIAN VIERA) · GitHub](https://github.com/urian121)
 
-
-
-
-
--
+- 
 
 [benits (Matheus Benites) · GitHub](https://github.com/benits)
-
-
 
 Typescrip
 
 [GitHub - DanWahlin/Getting-Started-With-TypeScript · GitHub](https://github.com/DanWahlin/Getting-Started-With-TypeScript)
 
 [UnoCSS Vite Plugin](https://unocss.dev/integrations/vite)
-
-
-
-
 
 CSS Metodologia
 
@@ -867,22 +629,12 @@ Kevin Powell
 
 [How Atomic CSS and Functional Programming Are Related](https://www.freecodecamp.org/news/atomic-and-functional-css/#heading-pure-functions)
 
-
-
-
-
-
-
-
-
 https://www.youtube.com/watch?v=uHVqbCPnOwU
 
 Functional CSS at Scale: Clean & composable UI on a massive app - Eli Fitch
 ScotlandJS
 ScotlandJS
 809 subscribers
-
-
 
 https://www.youtube.com/watch?v=7g0BHu0kWXo
 
@@ -894,12 +646,6 @@ CSSDayio Conference
 20
 
 .----
-
-
-
-
-
-
 
 Install Extentions 
 
@@ -913,25 +659,11 @@ Bash
 code --install-extension christian-kohler.npm-intellisense
 ```
 
-
-
-
-
 code --install-extension 
-
-
-
-
-
-
-
-
 
 -----
 
 EMMET 
-
-
 
 Yes—you can store code snippets right inside a **`.vscode`** folder in your project so they work automatically whenever you open that folder in VS Code.
 
@@ -982,10 +714,6 @@ Open any `.js` file in that project folder in VS Code, type `findsales`, and pre
 
 *Verification:* The full `async function findSalesFiles(folderName)` block expands at your cursor immediately.
 
-
-
-
-
 Assuming **"istat emmet"** is a typo for **"is that Emmet?"** (continuing from your question about whether the instructor was using Emmet): **no**, what makes a big block of code appear suddenly in a VS Code tutorial video is not Emmet—it is typically a **VS Code snippet**, **Copilot / AI autocomplete**, a **clipboard paste**, or a **video edit/jump cut**.
 
 ### What Emmet Actually Does vs. Why It Isn't That
@@ -1005,8 +733,6 @@ Emmet is an abbreviation expander built into VS Code mainly for **HTML, CSS, and
 3. Confirm it expands into `<ul><li></li><li></li></ul>` with your cursor placed inside the tags.
 
 *(If by "istat" you meant a specific tool, extension, or command with a similar name rather than "is that", share the exact spelling or context and I will check it.)*
-
-
 
 Both are true: **Emmet is configurable** (via `settings.json` and custom `snippets.json`), **and** there are much cleaner ways to create and maintain VS Code snippets than hand-escaping JSON arrays.
 
@@ -1073,25 +799,11 @@ console.log("Updated", outFile);
 
 3. Open a `.js` file in VS Code, type `findsales`, and press `Tab` to verify the full unescaped code expands cleanly.
 
-
-
 ----
-
-
-
-
 
 TypeScrip Crash Course
 
 chatgpt.com/c/6af238d2-1fec-83ed-ad4e-471f645c939c
-
-
-
-
-
-
-
-
 
 ---
 
@@ -1619,15 +1331,9 @@ Replace `index6.html` with this complete file:
    Open the newly downloaded `banner.png` in Gwenview.
    *Verification:* The badge is a full `148x148` square with matching rounded corners rather than a narrow vertical strip, and the full subtitle text fits inside the right margin.
 
-
-
 ---
 
 ----
-
-
-
-
 
 Con ese detalle (**diseño minimalista, pantalla dividida en dos partes —explicación a un lado y editor/resultado al otro—, sin registro y con enfoque práctico**), las que encajan casi al milímetro son estas:
 
@@ -1665,26 +1371,37 @@ Hay varios desarrolladores que publicaron mini-plataformas *open source* con dom
 
 ¿Recuerdas si estaba en **inglés o en español**, o si el certificado se descargaba poniendo solo tu nombre al final sin crear cuenta?
 
-
-
-
-
 [Learn HTML - Free Interactive HTML Tutorial](https://learn-html.org/)[Learn HTML - Free Interactive HTML Tutorial](https://learn-html.org/)
-
-
 
 https://internetingishard.netlify.app/html-and-css/
 
 [HTML, CSS, and JavaScript Tutorials, References, and Articles | HTML Dog](https://htmldog.com/)
 
-
-
 [GitHub - cassidoo/HTML-CSS-Tutorial: Tutorial for HTML and CSS · GitHub](https://github.com/cassidoo/HTML-CSS-Tutorial)
-
-
 
 [GitHub - Furkan-Gulsen/HTML-CSS-JAVASCRIPT: HTML-CSS-JAVASCRIPT · GitHub](https://github.com/Furkan-Gulsen/HTML-CSS-JAVASCRIPT)
 
+Node 
+
+https://www.youtube.com/watch?v=SccSCuHhOw0
 
 
-  
+
+
+
+
+
+NODE JS
+
+
+
+https://www.youtube.com/watch?v=SccSCuHhOw0
+
+Learn Express JS In 35 Minutes
+==============================
+
+[![Web Dev Simplified](https://yt3.ggpht.com/ytc/AIdro_nO3F7DfVXaf6wsHPS_hF327ggeWUCwZSELb5DCWBL1aw=s48-c-k-c0x00ffffff-no-rj)](https://www.youtube.com/@WebDevSimplified)
+
+[Web Dev Simplified](https://www.youtube.com/@WebDevSimplified)
+
+[Upgrade to Express v5 · Express.js](https://expressjs.com/en/guide/migrating-5/)
