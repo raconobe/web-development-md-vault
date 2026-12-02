@@ -722,3 +722,59 @@ Right, he doesn't cover it at all. Here are the best **free** alternatives that 
 
 
 [GitHub - getify/You-Dont-Know-JS: A book series (2 published editions) on the JS language. · GitHub](https://github.com/getify/You-Dont-Know-JS)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Date: 02.12.2026
+
+PENDIENTE
+
+NodeJS
+
+[Hacker News Search powered by Algolia](https://hn.algolia.com/api)
+
+https://www.youtube.com/watch?v=Oe421EPjeBE&t=3928s
+
+Node.js and Express.js - Full Course
+freeCodeCamp.org
+freeCodeCamp.org
+
+
+
+
+
+PHP
+
+[Dr. Chuck Online - Free Courses in Technology and Programming](https://online.dr-chuck.com/)
+
+
+
+
+
+FP
+
+[Estructura de una aplicación en Symfony :: IES San Clemente](https://manuais.pages.iessanclemente.net/plantillas/daw/dwcs-d/ud07_symfony/2.estructura/index.html)
+
+[Installation Instructions - Install - 
+Flight PHP Framework](https://docs.flightphp.com/en/v3/install)[Installation Instructions - Install - 
+Flight PHP Framework](https://docs.flightphp.com/en/v3/install)
