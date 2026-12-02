@@ -2687,3 +2687,1175 @@ support in mini-framework.js so components can project child HTML content?" quer
 
 ---
 
+Integrating `<slot>` elements and index-driven template definitions with JSON data gives you complete control over markup separation while keeping your JavaScript logic focused on component behavior.
+
+---
+
+### Key Concepts
+
+1. **Slots (`<slot>`):** Placeholders inside your component's Shadow DOM that accept external HTML content passed between the opening and closing tags (e.g., `<my-card><h1>Title</h1></my-card>`).
+2. **Index Templates + JSON Data:** Defining the layout using a native `<template>` tag inside `index.html` alongside a JSON data block, while JavaScript reads the data, binds the template, and renders the component.
+
+---
+
+### Step 1: Upgrading `mini-framework.js` for Slot & External Template Support
+
+We update `mini-framework.js` so a component can either use its internal `render()` method or adopt an external `<template>` element defined in `index.html`.
+
+```javascript
+// Lightweight HTML-to-VDOM Parser
+function parseHTML(htmlString) {
+    const template = document.createElement('template');
+    template.innerHTML = htmlString.trim();
+    return Array.from(template.content.childNodes).map(domToVNode);
+}
+
+function domToVNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+        return { type: 'TEXT_ELEMENT', props: { nodeValue: node.nodeValue } };
+    }
+    const props = {};
+    Array.from(node.attributes || []).forEach(attr => {
+        props[attr.name] = attr.value;
+    });
+    const children = Array.from(node.childNodes).map(domToVNode);
+    return { type: node.tagName.toLowerCase(), props, children };
+}
+
+// VDOM Reconciliation (Diffing & Patching)
+function patch(parent, newVNode, oldVNode, componentInstance, index = 0) {
+    const currentRealNode = parent.childNodes[index];
+
+    if (!oldVNode && newVNode) {
+        parent.appendChild(createRealNode(newVNode, componentInstance));
+        return;
+    }
+    if (oldVNode && !newVNode) {
+        if (currentRealNode) parent.removeChild(currentRealNode);
+        return;
+    }
+    if (oldVNode.type !== newVNode.type) {
+        if (currentRealNode) parent.replaceChild(createRealNode(newVNode, componentInstance), currentRealNode);
+        return;
+    }
+    if (newVNode.type === 'TEXT_ELEMENT') {
+        if (oldVNode.props.nodeValue !== newVNode.props.nodeValue) {
+            currentRealNode.nodeValue = newVNode.props.nodeValue;
+        }
+        return;
+    }
+
+    updateProps(currentRealNode, newVNode.props, oldProps(oldVNode), componentInstance);
+
+    const maxLen = Math.max(newVNode.children.length, oldVNode.children.length);
+    for (let i = 0; i < maxLen; i++) {
+        patch(currentRealNode, newVNode.children[i], oldVNode.children[i], componentInstance, i);
+    }
+}
+
+function oldProps(vnode) {
+    return vnode ? vnode.props : {};
+}
+
+function createRealNode(vnode, componentInstance) {
+    if (vnode.type === 'TEXT_ELEMENT') {
+        return document.createTextNode(vnode.props.nodeValue);
+    }
+    const el = document.createElement(vnode.type);
+    updateProps(el, vnode.props, {}, componentInstance);
+    vnode.children.forEach(child => el.appendChild(createRealNode(child, componentInstance)));
+    return el;
+}
+
+function updateProps(el, newProps, oldProps, componentInstance) {
+    Object.keys(oldProps).forEach(name => {
+        if (!name.startsWith('@') && !(name in newProps)) {
+            el.removeAttribute(name);
+        }
+    });
+
+    Object.keys(newProps).forEach(name => {
+        if (name.startsWith('@')) {
+            const eventName = name.slice(1);
+            const methodName = newProps[name];
+
+            if (oldProps[name] !== newProps[name]) {
+                if (oldProps[name] && el._listeners?.[eventName]) {
+                    el.removeEventListener(eventName, el._listeners[eventName]);
+                }
+                
+                const handler = (e) => {
+                    if (typeof componentInstance[methodName] === 'function') {
+                        componentInstance[methodName](e);
+                    }
+                };
+
+                el._listeners = el._listeners || {};
+                el._listeners[eventName] = handler;
+                el.addEventListener(eventName, handler);
+            }
+        } else if (oldProps[name] !== newProps[name]) {
+            el.setAttribute(name, newProps[name]);
+            if (name in el) {
+                el[name] = newProps[name];
+            }
+        }
+    });
+}
+
+// Base Component Class
+export class Component extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._state = {};
+        this._oldVTree = null;
+        this._styleApplied = false;
+    }
+
+    get state() {
+        return this._state;
+    }
+
+    setState(newState) {
+        this._state = { ...this._state, ...newState };
+        this._update();
+    }
+
+    emit(eventName, detail = {}) {
+        this.dispatchEvent(new CustomEvent(eventName, {
+            detail,
+            bubbles: true,
+            composed: true
+        }));
+    }
+
+    connectedCallback() {
+        this._mount();
+        if (typeof this.onMount === 'function') {
+            this.onMount();
+        }
+    }
+
+    _getTemplateContent() {
+        // Option A: Read external template from index.html via attribute template-id="..."
+        const templateId = this.getAttribute('template-id');
+        if (templateId) {
+            const externalTemplate = document.getElementById(templateId);
+            if (externalTemplate) {
+                return externalTemplate.innerHTML;
+            }
+        }
+        // Option B: Fallback to class render() method
+        return typeof this.render === 'function' ? this.render() : '';
+    }
+
+    _mount() {
+        if (typeof this.styles === 'function' && !this._styleApplied) {
+            const style = document.createElement('style');
+            style.textContent = this.styles();
+            this.shadowRoot.appendChild(style);
+            this._styleApplied = true;
+        }
+
+        const htmlString = this._getTemplateContent();
+        this._oldVTree = parseHTML(htmlString);
+
+        this._oldVTree.forEach(vnode => {
+            this.shadowRoot.appendChild(createRealNode(vnode, this));
+        });
+    }
+
+    _update() {
+        const htmlString = this._getTemplateContent();
+        const newVTree = parseHTML(htmlString);
+        const offset = this._styleApplied ? 1 : 0;
+
+        const maxLen = Math.max(newVTree.length, this._oldVTree.length);
+        for (let i = 0; i < maxLen; i++) {
+            patch(this.shadowRoot, newVTree[i], this._oldVTree[i], this, i + offset);
+        }
+
+        this._oldVTree = newVTree;
+    }
+}
+
+```
+
+---
+
+### Step 2: Component Logic (`user-profile.js`)
+
+This component loads JSON data embedded in `index.html`, manages interaction state, and delegates the layout to the HTML template and named slots.
+
+```javascript
+import { Component } from './mini-framework.js';
+
+export class UserProfile extends Component {
+    constructor() {
+        super();
+        this._state = {
+            user: { name: '', role: '', bio: '' },
+            followers: 0,
+            isFollowing: false
+        };
+    }
+
+    onMount() {
+        // Read JSON data from <script id="user-data" type="application/json"> in index.html
+        const dataScript = document.getElementById('user-data');
+        if (dataScript) {
+            try {
+                const userData = JSON.parse(dataScript.textContent);
+                this.setState({
+                    user: userData,
+                    followers: userData.initialFollowers || 0
+                });
+            } catch (err) {
+                console.error('Failed to parse JSON data:', err);
+            }
+        }
+    }
+
+    toggleFollow() {
+        const nextState = !this.state.isFollowing;
+        const newCount = nextState ? this.state.followers + 1 : this.state.followers - 1;
+        
+        this.setState({
+            isFollowing: nextState,
+            followers: newCount
+        });
+
+        this.emit('follow-change', { isFollowing: nextState, followers: newCount });
+    }
+
+    styles() {
+        return `
+            :host {
+                display: block;
+                font-family: system-ui, sans-serif;
+            }
+            .card {
+                padding: 20px;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                background: #fff;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                max-width: 400px;
+            }
+            .header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 10px;
+            }
+            .body {
+                margin: 15px 0;
+            }
+            button {
+                padding: 8px 16px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-weight: bold;
+            }
+            .btn-follow { background: #0066cc; color: #fff; }
+            .btn-unfollow { background: #e0e0e0; color: #333; }
+        `;
+    }
+}
+
+if (!customElements.get('user-profile')) {
+    customElements.define('user-profile', UserProfile);
+}
+
+```
+
+---
+
+### Step 3: Combined Setup (`index.html`)
+
+`index.html` holds:
+
+1. **JSON Data:** `<script id="user-data" type="application/json">` containing initial state.
+2. **HTML Template:** `<template id="profile-template">` using standard slots (`<slot name="...">`).
+3. **Component Markup:** `<user-profile>` projecting custom HTML into the slots.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Slots + Index Template + JSON Data</title>
+    <script type="module" src="user-profile.js"></script>
+    <style>
+        body { background: #f9f9f9; padding: 40px; }
+        .custom-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #0066cc;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Embedded JSON Data -->
+    <script id="user-data" type="application/json">
+        {
+            "name": "Raul",
+            "role": "Software Engineer",
+            "bio": "Building lightweight Web Components and custom frameworks.",
+            "initialFollowers": 142
+        }
+    </script>
+
+    <!-- 2. HTML Template defined in index.html with Named Slots -->
+    <template id="profile-template">
+        <div class="card">
+            <div class="header">
+                <!-- Named Slot for Avatar -->
+                <slot name="avatar"></slot>
+                
+                <!-- Named Slot for Actions/Buttons -->
+                <slot name="action">
+                    <!-- Default fallback button if slot is empty -->
+                    <button class="btn-follow" @click="toggleFollow">Follow</button>
+                </slot>
+            </div>
+
+            <div class="body">
+                <!-- Default Slot for projection -->
+                <slot></slot>
+            </div>
+        </div>
+    </template>
+
+    <!-- 3. Component instantiation referencing template-id -->
+    <user-profile template-id="profile-template">
+        <!-- Content projected into slot="avatar" -->
+        <div slot="avatar" class="custom-avatar">R</div>
+
+        <!-- Default slot content -->
+        <h3>Developer Profile</h3>
+        <p>This paragraph is injected directly from index.html into the component using native browser slots.</p>
+    </user-profile>
+
+</body>
+</html>
+
+```
+
+---
+
+### How Everything Operates Together
+
+1. **`index.html`** defines the DOM structure inside `<template id="profile-template">` using native `<slot>` placeholders and stores data inside a `<script type="application/json">` block.
+2. **`mini-framework.js`** reads the `template-id` attribute, parses the HTML template into a VDOM, and patches the Shadow DOM.
+3. **`user-profile.js`** parses the JSON payload during `onMount()`, manages reactive state updates via `setState()`, and projects slotted HTML elements cleanly without breaking encapsulation.
+
+
+---
+
+
+CSS Custom Properties (variables) naturally cross the Shadow DOM boundary. Because they inherit down the DOM tree, you can define theme variables in `index.html` (or global CSS) and consume them inside your component's Shadow DOM styles without breaking encapsulation.
+
+---
+
+### Step 1: Consuming Variables Inside Component Styles
+
+In your component's `styles()` method, use `var(--variable-name, fallbackValue)` to target your elements. The fallback value applies automatically if `index.html` doesn't define the variable.
+
+#### `snippets/themed-button.js`
+
+```javascript
+import { Component } from '../mini-framework.js';
+
+export class ThemedButton extends Component {
+    styles() {
+        return `
+            :host {
+                display: inline-block;
+                margin: 5px;
+            }
+            button {
+                /* Consuming CSS variables with fallback defaults */
+                background-color: var(--btn-bg, #0066cc);
+                color: var(--btn-color, #ffffff);
+                border-radius: var(--btn-radius, 4px);
+                padding: var(--btn-padding, 10px 20px);
+                font-size: var(--btn-font-size, 14px);
+                border: var(--btn-border, none);
+                cursor: pointer;
+                transition: background-color 0.2s ease, transform 0.1s ease;
+            }
+            button:hover {
+                /* Optional hover variable fallback */
+                background-color: var(--btn-bg-hover, #0052a3);
+            }
+            button:active {
+                transform: scale(0.98);
+            }
+        `;
+    }
+
+    render() {
+        return `<button><slot>Click Me</slot></button>`;
+    }
+}
+
+if (!customElements.get('themed-button')) {
+    customElements.define('themed-button', ThemedButton);
+}
+
+```
+
+---
+
+### Step 2: Dynamically Styling from `index.html`
+
+You can now customize component instances from `index.html` in three different ways:
+
+1. **Global/Theme Level:** Target `:root` or container classes.
+2. **Element/Tag Level:** Target the component tag name (`themed-button`).
+3. **Inline Styles / JavaScript:** Mutate properties dynamically via JS.
+
+#### `index.html`
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Dynamic CSS Variables with Web Components</title>
+    <script type="module" src="snippets/themed-button.js"></script>
+    <style>
+        /* 1. Global Theme Definitions */
+        :root {
+            --btn-bg: #2e7d32;
+            --btn-bg-hover: #1b5e20;
+            --btn-color: #ffffff;
+            --btn-radius: 8px;
+            --btn-padding: 12px 24px;
+        }
+
+        /* 2. Specific Class Overrides */
+        .danger-theme {
+            --btn-bg: #d32f2f;
+            --btn-bg-hover: #b71c1c;
+            --btn-radius: 20px;
+        }
+
+        .outline-theme {
+            --btn-bg: transparent;
+            --btn-bg-hover: #f5f5f5;
+            --btn-color: #333333;
+            --btn-border: 2px solid #333333;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            padding: 40px;
+            background: #fafafa;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3>Theme Customization via CSS Variables</h3>
+
+        <!-- Uses :root variables -->
+        <themed-button>Success (Root Theme)</themed-button>
+
+        <!-- Uses .danger-theme overrides -->
+        <themed-button class="danger-theme">Delete (Danger Theme)</themed-button>
+
+        <!-- Uses .outline-theme overrides -->
+        <themed-button class="outline-theme">Outline Theme</themed-button>
+
+        <!-- 3. Inline Dynamic Variable Override -->
+        <themed-button style="--btn-bg: #8e24aa; --btn-bg-hover: #6a1b9a; --btn-radius: 0px;">
+            Purple Square Button
+        </themed-button>
+
+        <hr>
+
+        <h4>Live Dynamic JavaScript Update</h4>
+        <button id="toggle-theme-btn">Change Theme Dynamically</button>
+    </div>
+
+    <script>
+        // Dynamically changing CSS variables at runtime via JavaScript
+        const toggleBtn = document.getElementById('toggle-theme-btn');
+        let isDark = false;
+
+        toggleBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            if (isDark) {
+                document.documentElement.style.setProperty('--btn-bg', '#ff6f00');
+                document.documentElement.style.setProperty('--btn-bg-hover', '#e65100');
+                document.documentElement.style.setProperty('--btn-radius', '16px');
+            } else {
+                document.documentElement.style.setProperty('--btn-bg', '#2e7d32');
+                document.documentElement.style.setProperty('--btn-bg-hover', '#1b5e20');
+                document.documentElement.style.setProperty('--btn-radius', '8px');
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
+
+---
+
+### Core Takeaways
+
+* **Inheritance Across Boundaries:** Standard CSS properties (like `color` or `background`) stop at the Shadow DOM boundary, but CSS Custom Properties defined with `--` pass directly through it.
+* **No Re-rendering Required:** Changing a CSS variable via JS (`element.style.setProperty('--btn-bg', 'red')`) updates the Shadow DOM styles instantly in browser memory without triggering a Virtual DOM patch or `render()` execution.
+
+
+---
+
+**Constructable StyleSheets** (`new CSSStyleSheet()`) allow browsers to parse a CSS string once in memory and apply that parsed stylesheet across hundreds of Shadow DOM instances via `adoptedStyleSheets`.
+
+Without Constructable StyleSheets, every component instance creates a separate `<style>` DOM element in its Shadow Root, wasting memory and CPU during parsing.
+
+---
+
+### Upgrading `mini-framework.js` with Constructable StyleSheets
+
+We update `mini-framework.js` to create a module-level style cache. The first time a component class mounts, its CSS string is compiled into a single `CSSStyleSheet` object. Subsequent instances reuse that compiled stylesheet reference directly.
+
+```javascript
+// Global stylesheet cache to prevent re-parsing identical CSS
+const styleCache = new Map();
+
+export class Component extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._state = {};
+        this._oldVTree = null;
+    }
+
+    get state() {
+        return this._state;
+    }
+
+    setState(newState) {
+        this._state = { ...this._state, ...newState };
+        this._update();
+    }
+
+    emit(eventName, detail = {}) {
+        this.dispatchEvent(new CustomEvent(eventName, {
+            detail,
+            bubbles: true,
+            composed: true
+        }));
+    }
+
+    connectedCallback() {
+        this._adoptStyles();
+        this._mount();
+        if (typeof this.onMount === 'function') {
+            this.onMount();
+        }
+    }
+
+    /**
+     * Efficiently parses and applies CSS using Constructable StyleSheets
+     */
+    _adoptStyles() {
+        if (typeof this.styles !== 'function') return;
+
+        const className = this.constructor.name;
+
+        // 1. Check if the stylesheet is already compiled in memory
+        if (!styleCache.has(className)) {
+            const cssText = this.styles();
+            
+            // Check native Constructable StyleSheets support
+            if ('adoptedStyleSheets' in Document.prototype && 'replaceSync' in CSSStyleSheet.prototype) {
+                const sheet = new CSSStyleSheet();
+                sheet.replaceSync(cssText);
+                styleCache.set(className, sheet);
+            } else {
+                // Fallback for legacy browsers
+                styleCache.set(className, cssText);
+            }
+        }
+
+        const cachedStyle = styleCache.get(className);
+
+        // 2. Adopt the cached stylesheet without creating <style> tags
+        if (cachedStyle instanceof CSSStyleSheet) {
+            this.shadowRoot.adoptedStyleSheets = [...this.shadowRoot.adoptedStyleSheets, cachedStyle];
+        } else if (typeof cachedStyle === 'string' && !this.shadowRoot.querySelector('style')) {
+            // Legacy fallback: append <style> element if Constructable StyleSheets aren't supported
+            const styleEl = document.createElement('style');
+            styleEl.textContent = cachedStyle;
+            this.shadowRoot.appendChild(styleEl);
+        }
+    }
+
+    _mount() {
+        const htmlString = typeof this.render === 'function' ? this.render() : '';
+        this._oldVTree = parseHTML(htmlString);
+
+        this._oldVTree.forEach(vnode => {
+            this.shadowRoot.appendChild(createRealNode(vnode, this));
+        });
+    }
+
+    _update() {
+        const htmlString = typeof this.render === 'function' ? this.render() : '';
+        const newVTree = parseHTML(htmlString);
+
+        const maxLen = Math.max(newVTree.length, this._oldVTree.length);
+        for (let i = 0; i < maxLen; i++) {
+            patch(this.shadowRoot, newVTree[i], this._oldVTree[i], this, i);
+        }
+
+        this._oldVTree = newVTree;
+    }
+}
+
+```
+
+---
+
+### Demonstrating Memory Efficiency
+
+If you render 1,000 `<themed-button>` instances on your page using this setup:
+
+1. **Before (Standard `<style>` tags):** The browser creates 1,000 separate `<style>` DOM nodes and parses the same CSS string 1,000 times into 1,000 separate CSS rule trees.
+2. **After (`adoptedStyleSheets`):** The browser calls `sheet.replaceSync(cssText)` **once**. All 1,000 Shadow Roots point to the exact same stylesheet object reference in memory.
+
+#### `snippets/badge-list.js`
+
+```javascript
+import { Component } from '../mini-framework.js';
+
+export class StatusBadge extends Component {
+    styles() {
+        return `
+            :host { display: inline-block; margin: 4px; font-family: sans-serif; }
+            .badge {
+                padding: 6px 12px;
+                background-color: var(--badge-bg, #e0e0e0);
+                color: var(--badge-color, #333);
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+        `;
+    }
+
+    render() {
+        const text = this.getAttribute('text') || 'Badge';
+        return `<div class="badge">${text}</div>`;
+    }
+}
+
+if (!customElements.get('status-badge')) {
+    customElements.define('status-badge', StatusBadge);
+}
+
+```
+
+#### `index.html`
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Constructable StyleSheets Demo</title>
+    <script type="module" src="snippets/badge-list.js"></script>
+</head>
+<body>
+    <h3>Shared Memory Stylesheets</h3>
+    <!-- 100 instances reuse 1 compiled CSSStyleSheet in memory -->
+    <status-badge text="Instance 1"></status-badge>
+    <status-badge text="Instance 2"></status-badge>
+    <status-badge text="Instance 3"></status-badge>
+</body>
+</html>
+
+```
+
+
+---
+To make all Web Components inherit global utility classes (like `.hidden`, `.flex`, `.text-center`) or a CSS reset, we can expand `mini-framework.js` by establishing a **Global Stylesheet Registry**.
+
+Using **Constructable StyleSheets**, we can compile shared global CSS once and automatically prepend it to every component’s `adoptedStyleSheets` array upon mounting.
+
+---
+
+### Step 1: Upgrading `mini-framework.js` with Global Stylesheet Registration
+
+We add a static method `Component.registerGlobalStyles(cssText)` to compile shared global styles. Every component instance then merges the global stylesheets with its own local component stylesheet.
+
+```javascript
+// Global stylesheet cache for shared utility classes and resets
+const globalStyleSheets = [];
+const styleCache = new Map();
+
+export class Component extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._state = {};
+        this._oldVTree = null;
+    }
+
+    /**
+     * Register a global CSS string (reset, utility classes, themes)
+     * inherited by EVERY component automatically.
+     * @param {string} cssText 
+     */
+    static registerGlobalStyles(cssText) {
+        if ('adoptedStyleSheets' in Document.prototype && 'replaceSync' in CSSStyleSheet.prototype) {
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync(cssText);
+            globalStyleSheets.push(sheet);
+        } else {
+            globalStyleSheets.push(cssText); // Fallback string for legacy browsers
+        }
+    }
+
+    get state() {
+        return this._state;
+    }
+
+    setState(newState) {
+        this._state = { ...this._state, ...newState };
+        this._update();
+    }
+
+    emit(eventName, detail = {}) {
+        this.dispatchEvent(new CustomEvent(eventName, {
+            detail,
+            bubbles: true,
+            composed: true
+        }));
+    }
+
+    connectedCallback() {
+        this._adoptStyles();
+        this._mount();
+        if (typeof this.onMount === 'function') {
+            this.onMount();
+        }
+    }
+
+    /**
+     * Adopts both Global Utility Stylesheets and Local Component Stylesheets
+     */
+    _adoptStyles() {
+        const className = this.constructor.name;
+        const sheetsToAdopt = [];
+
+        // 1. Add compiled Global Stylesheets
+        globalStyleSheets.forEach(sheet => {
+            if (sheet instanceof CSSStyleSheet) {
+                sheetsToAdopt.push(sheet);
+            }
+        });
+
+        // 2. Compile and add Local Component Stylesheet
+        if (typeof this.styles === 'function') {
+            if (!styleCache.has(className)) {
+                const cssText = this.styles();
+                if ('adoptedStyleSheets' in Document.prototype && 'replaceSync' in CSSStyleSheet.prototype) {
+                    const sheet = new CSSStyleSheet();
+                    sheet.replaceSync(cssText);
+                    styleCache.set(className, sheet);
+                } else {
+                    styleCache.set(className, cssText);
+                }
+            }
+
+            const localStyle = styleCache.get(className);
+            if (localStyle instanceof CSSStyleSheet) {
+                sheetsToAdopt.push(localStyle);
+            }
+        }
+
+        // 3. Apply all stylesheets into Shadow Root
+        if ('adoptedStyleSheets' in Document.prototype) {
+            this.shadowRoot.adoptedStyleSheets = sheetsToAdopt;
+        } else {
+            // Legacy Browser Fallback
+            globalStyleSheets.concat(Array.from(styleCache.values())).forEach(css => {
+                if (typeof css === 'string') {
+                    const styleEl = document.createElement('style');
+                    styleEl.textContent = css;
+                    this.shadowRoot.appendChild(styleEl);
+                }
+            });
+        }
+    }
+
+    _mount() {
+        const htmlString = typeof this.render === 'function' ? this.render() : '';
+        this._oldVTree = parseHTML(htmlString);
+
+        this._oldVTree.forEach(vnode => {
+            this.shadowRoot.appendChild(createRealNode(vnode, this));
+        });
+    }
+
+    _update() {
+        const htmlString = typeof this.render === 'function' ? this.render() : '';
+        const newVTree = parseHTML(htmlString);
+
+        const maxLen = Math.max(newVTree.length, this._oldVTree.length);
+        for (let i = 0; i < maxLen; i++) {
+            patch(this.shadowRoot, newVTree[i], this._oldVTree[i], this, i);
+        }
+
+        this._oldVTree = newVTree;
+    }
+}
+
+```
+
+---
+
+### Step 2: Defining Global Utilities in `components.js`
+
+In your main entry file, register your CSS reset and utility classes before defining any components:
+
+```javascript
+import { Component } from './mini-framework.js';
+
+// 1. Register Global Utilities & Reset
+Component.registerGlobalStyles(`
+    /* Box Sizing Reset */
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Utility Classes */
+    .flex { display: flex; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .gap-10 { gap: 10px; }
+    .text-center { text-align: center; }
+    .text-bold { font-weight: bold; }
+    .hidden { display: none !important; }
+
+    .btn-primary {
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+`);
+
+// 2. Import Your Components
+import './snippets/user-card.js';
+
+export { Component };
+
+```
+
+---
+
+### Step 3: Using Utilities Inside Any Component (`snippets/user-card.js`)
+
+Now, any custom element can use utility classes like `.flex`, `.btn-primary`, or `.text-bold` inside its `render()` method without redefining them inside `styles()`!
+
+```javascript
+import { Component } from '../mini-framework.js';
+
+export class UserCard extends Component {
+    styles() {
+        return `
+            :host { display: block; font-family: sans-serif; }
+            .card {
+                border: 1px solid #ddd;
+                padding: 16px;
+                border-radius: 8px;
+                max-width: 300px;
+            }
+        `;
+    }
+
+    render() {
+        // Using global utility classes (.card, .flex, .gap-10, .btn-primary)
+        return `
+            <div class="card">
+                <h4 class="text-bold text-center">User Profile</h4>
+                <div class="flex gap-10 flex-center" style="margin-top: 12px;">
+                    <button class="btn-primary">Message</button>
+                    <button class="btn-primary" style="background: #6c757d;">Follow</button>
+                </div>
+            </div>
+        `;
+    }
+}
+
+if (!customElements.get('user-card')) {
+    customElements.define('user-card', UserCard);
+}
+
+```
+
+---
+
+### How it Works Behind the Scenes
+
+1. **Single Compilation:** `Component.registerGlobalStyles()` compiles your utility CSS rules into a `CSSStyleSheet` object exactly once.
+2. **Zero Overhead:** When 50 components render on screen, `this.shadowRoot.adoptedStyleSheets` points to `[ globalSheet, localSheet ]`. The global stylesheet object is shared across all shadow roots in browser memory with zero parsing duplication.
+
+
+---
+To properly manage memory and prevent memory leaks, custom elements use the native `disconnectedCallback()` lifecycle hook. This hook triggers automatically whenever a Web Component is removed from the DOM tree.
+
+By adding a register method (`registerCleanup()`) to your `Component` base class, components can seamlessly track timers, interval loops, global event listeners, or external subscriptions, ensuring they are automatically destroyed when the component unmounts.
+
+---
+
+### Step 1: Upgrading `mini-framework.js` with Cleanup Tracking
+
+We update `mini-framework.js` by adding an `_unsubscribers` array and a `registerCleanup()` helper. When `disconnectedCallback()` fires, all registered cleanup functions execute automatically, followed by an optional user-defined `onUnmount()` hook.
+
+```javascript
+export class Component extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._state = {};
+        this._oldVTree = null;
+        this._unsubscribers = []; // Tracks cleanup callbacks
+    }
+
+    /**
+     * Register a callback function to be executed automatically when the component unmounts.
+     * @param {Function} cleanupFn - Function containing teardown logic (e.g., clearInterval, removeEventListener)
+     */
+    registerCleanup(cleanupFn) {
+        if (typeof cleanupFn === 'function') {
+            this._unsubscribers.push(cleanupFn);
+        }
+    }
+
+    connectedCallback() {
+        this._adoptStyles();
+        this._mount();
+        if (typeof this.onMount === 'function') {
+            this.onMount();
+        }
+    }
+
+    /**
+     * Native Web Component lifecycle hook triggered when element is removed from DOM.
+     */
+    disconnectedCallback() {
+        // 1. Run all registered teardown tasks
+        while (this._unsubscribers.length > 0) {
+            const cleanup = this._unsubscribers.pop();
+            try {
+                cleanup();
+            } catch (err) {
+                console.error('Error during component cleanup:', err);
+            }
+        }
+
+        // 2. Execute user-defined lifecycle hook if present
+        if (typeof this.onUnmount === 'function') {
+            this.onUnmount();
+        }
+    }
+
+    get state() {
+        return this._state;
+    }
+
+    setState(newState) {
+        this._state = { ...this._state, ...newState };
+        this._update();
+    }
+
+    emit(eventName, detail = {}) {
+        this.dispatchEvent(new CustomEvent(eventName, {
+            detail,
+            bubbles: true,
+            composed: true
+        }));
+    }
+
+    _adoptStyles() {
+        // ... (Styles adoption logic from previous step)
+    }
+
+    _mount() {
+        const htmlString = typeof this.render === 'function' ? this.render() : '';
+        this._oldVTree = parseHTML(htmlString);
+
+        this._oldVTree.forEach(vnode => {
+            this.shadowRoot.appendChild(createRealNode(vnode, this));
+        });
+    }
+
+    _update() {
+        const htmlString = typeof this.render === 'function' ? this.render() : '';
+        const newVTree = parseHTML(htmlString);
+
+        const maxLen = Math.max(newVTree.length, this._oldVTree.length);
+        for (let i = 0; i < maxLen; i++) {
+            patch(this.shadowRoot, newVTree[i], this._oldVTree[i], this, i);
+        }
+
+        this._oldVTree = newVTree;
+    }
+}
+
+```
+
+---
+
+### Step 2: Practical Example (`snippets/live-timer.js`)
+
+Here is a live digital clock component that starts a `setInterval` timer and attaches a global `window` resize listener. Both are safely registered for automatic teardown when removed from the page.
+
+```javascript
+import { Component } from '../mini-framework.js';
+
+export class LiveTimer extends Component {
+    constructor() {
+        super();
+        this._state = {
+            time: new Date().toLocaleTimeString(),
+            windowWidth: window.innerWidth
+        };
+    }
+
+    styles() {
+        return `
+            :host { display: inline-block; font-family: monospace; }
+            .timer-box {
+                padding: 12px 20px;
+                background: #1e1e1e;
+                color: #00ff66;
+                border-radius: 6px;
+                font-size: 18px;
+            }
+            .subtext { font-size: 11px; color: #888; margin-top: 4px; }
+        `;
+    }
+
+    onMount() {
+        // 1. Setup interval timer and register its cleanup
+        const timerId = setInterval(() => {
+            this.setState({ time: new Date().toLocaleTimeString() });
+        }, 1000);
+
+        this.registerCleanup(() => {
+            clearInterval(timerId);
+            console.log('Timer interval cleared successfully.');
+        });
+
+        // 2. Setup global window event listener and register its cleanup
+        const handleResize = () => {
+            this.setState({ windowWidth: window.innerWidth });
+        };
+        window.addEventListener('resize', handleResize);
+
+        this.registerCleanup(() => {
+            window.removeEventListener('resize', handleResize);
+            console.log('Global window resize listener removed successfully.');
+        });
+    }
+
+    onUnmount() {
+        console.log('<live-timer> component has been completely unmounted.');
+    }
+
+    render() {
+        return `
+            <div class="timer-box">
+                ⏱️ ${this.state.time}
+                <div class="subtext">Window Width: ${this.state.windowWidth}px</div>
+            </div>
+        `;
+    }
+}
+
+if (!customElements.get('live-timer')) {
+    customElements.define('live-timer', LiveTimer);
+}
+
+```
+
+---
+
+### Step 3: Testing in `index.html`
+
+Mount and unmount the component dynamically to verify that memory cleanup triggers as expected:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Cleanup Hook Test</title>
+    <script type="module" src="snippets/live-timer.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 40px; }
+        button { padding: 8px 16px; margin-bottom: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <button id="toggle-btn">Remove Timer Component</button>
+    <div id="container">
+        <live-timer></live-timer>
+    </div>
+
+    <script>
+        const btn = document.getElementById('toggle-btn');
+        const container = document.getElementById('container');
+        let mounted = true;
+
+        btn.addEventListener('click', () => {
+            if (mounted) {
+                container.innerHTML = ''; // Triggers disconnectedCallback()
+                btn.textContent = 'Mount Timer Component';
+                mounted = false;
+            } else {
+                container.innerHTML = '<live-timer></live-timer>';
+                btn.textContent = 'Remove Timer Component';
+                mounted = true;
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
+
+
+
+---
