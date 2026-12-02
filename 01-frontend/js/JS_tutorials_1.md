@@ -778,3 +778,913 @@ FP
 [Installation Instructions - Install - 
 Flight PHP Framework](https://docs.flightphp.com/en/v3/install)[Installation Instructions - Install - 
 Flight PHP Framework](https://docs.flightphp.com/en/v3/install)
+
+
+
+
+
+Tutoriales CRUD
+
+Aquí tienes los canales y repositorios que coinciden con ese perfil (desarrolladores hispanohablantes —varios colombianos— que suben tutoriales de CRUD con HTML, CSS, JS, PHP y Node.js con enlace al código en GitHub):
+
+- **Urian Viera (`WebDeveloper Urian Viera` / GitHub: `urian121`)** — Desarrollador colombiano muy activo publicando tutoriales completos de CRUD tanto en **PHP + MySQL + HTML/CSS/JS/Bootstrap** como en **Node.js + Express + MySQL** con sus repositorios en GitHub (`[github.com/urian121](https://github.com/urian121)`).
+
+  - Ejemplo de su tema en GitHub: [Repositorios CRUD Node.js en GitHub (`urian121`)](https://github.com/topics/crud-nodejs)
+
+- **JePaFe Dev (`@JePaFeDev`)** — Tiene tutoriales paso a paso de CRUD con **Node.js, Express y MySQL** con enlace directo al repositorio de GitHub:
+
+  - Video: [Cómo Crear un CRUD con Node.js, Express y MySQL](https://www.youtube.com/watch?v=r7ADuCaQfcY)
+
+- **JuanDavid_Dev (`@juandavid_dev`)** — Canal enfocado en ejercicios prácticos usando **HTML, CSS, JavaScript y PHP**:
+
+  - Video ejemplo: [CRUD de Usuarios Completo con HTML, CSS y JavaScript](https://www.youtube.com/watch?v=M3zl6okKnuQ)
+
+- **Marcodtec (`@marcodtec`)** — Tutorial paso a paso de CRUD con **PHP, MySQL, HTML, CSS y JavaScript** y código en GitHub:
+
+  - Video: [CREA CRUD CODIGO COMPLETO CON PHP, MYSQL, HTML, CSS Y JAVASCRIPT](https://www.youtube.com/watch?v=jzZkzgMkBww)
+
+Si alguno de estos nombres (como **Urian Viera**) te suena, dime y buscamos directamente su canal de YouTube o los repositorios específicos de CRUD en PHP y Node.js.
+
+
+
+https://www.youtube.com/@JePaFeDev
+
+[crud-nodejs · GitHub Topics · GitHub](https://github.com/topics/crud-nodejs)
+
+https://www.youtube.com/@juandavid_dev/videos
+
+https://www.youtube.com/@LearnWebCode
+
+https://www.youtube.com/@marcodtec
+
+[crud-nodejs · GitHub Topics · GitHub](https://github.com/topics/crud-nodejs)
+
+[ErickRV19 (Erick) · GitHub](https://github.com/ErickRV19)
+
+
+
+
+
+CRUDDDDDDD ESTE JS + PHP
+
+[urian121 (URIAN VIERA) · GitHub](https://github.com/urian121)
+
+[urian121 (URIAN VIERA) · GitHub](https://github.com/urian121)
+
+
+
+
+
+-
+
+[benits (Matheus Benites) · GitHub](https://github.com/benits)
+
+
+
+Typescrip
+
+[GitHub - DanWahlin/Getting-Started-With-TypeScript · GitHub](https://github.com/DanWahlin/Getting-Started-With-TypeScript)
+
+[UnoCSS Vite Plugin](https://unocss.dev/integrations/vite)
+
+
+
+
+
+CSS Metodologia
+
+[Reimagine Atomic CSS](https://antfu.me/posts/reimagine-atomic-css)
+
+[Anthony Fu](https://antfu.me/)
+
+[tailwindcss/README.md at main · tailwindlabs/tailwindcss · GitHub](https://github.com/tailwindlabs/tailwindcss/blob/main/README.md)
+
+https://www.youtube.com/watch?v=3Y03OSNw6zo
+
+Improve your CSS by organizing your properties
+Kevin Powell
+Kevin Powell
+
+[How Atomic CSS and Functional Programming Are Related](https://www.freecodecamp.org/news/atomic-and-functional-css/#heading-pure-functions)
+
+
+
+
+
+
+
+
+
+https://www.youtube.com/watch?v=uHVqbCPnOwU
+
+Functional CSS at Scale: Clean & composable UI on a massive app - Eli Fitch
+ScotlandJS
+ScotlandJS
+809 subscribers
+
+
+
+https://www.youtube.com/watch?v=7g0BHu0kWXo
+
+Functional CSS - Applying Principals of Functional Programming to CSS by Ben Adam @ CSSDay.io 2016
+CSSDayio Conference
+CSSDayio Conference
+235 subscribers
+
+20
+
+.----
+
+
+
+
+
+
+
+Install Extentions 
+
+### Method 1: Install from the Terminal (CLI)
+
+If you are using a system terminal or VS Code's integrated terminal, use `--install-extension` with the `code` command:
+
+Bash
+
+```
+code --install-extension christian-kohler.npm-intellisense
+```
+
+
+
+
+
+code --install-extension 
+
+
+
+
+
+
+
+
+
+-----
+
+EMMET 
+
+
+
+Yes—you can store code snippets right inside a **`.vscode`** folder in your project so they work automatically whenever you open that folder in VS Code.
+
+### How Project-Scoped Snippets Work in `.vscode/`
+
+VS Code looks for files ending in **`.code-snippets`** inside `<your-project>/.vscode/`. Any snippet defined there is available inside that project without cluttering your global user snippets.
+
+**1.Create the .vscode Folder and Snippet File:**1 min.
+
+Inside your project folder (for example, `nodejs-files`), create `.vscode/node-fs.code-snippets`:
+
+Bash
+
+```
+mkdir -p .vscode
+cat <<'EOF' > .vscode/node-fs.code-snippets
+{
+"Recursive Sales Files Function": {
+"scope": "javascript",
+"prefix": "findsales",
+"body": [
+  "async function findSalesFiles(folderName) {",
+  "  let salesFiles = [];",
+  "  const items = await fs.readdir(folderName, { withFileTypes: true });",
+  "  for (const item of items) {",
+  "    if (item.isDirectory()) {",
+  "      salesFiles = salesFiles.concat(",
+  "        await findSalesFiles(`${folderName}/${item.name}`)",
+  "      );",
+  "    } else if (item.name === \"sales.json\") {",
+  "      salesFiles.push(`${folderName}/${item.name}`);",
+  "    }",
+  "  }",
+  "  return salesFiles;",
+  "}"
+],
+"description": "Insert recursive findSalesFiles helper"
+}
+}
+EOF
+```
+
+*Verification:* Run `ls -la .vscode/node-fs.code-snippets` and confirm the file exists and is valid JSON.
+
+**2.Trigger the Snippet in a .js File:**1 min.
+
+Open any `.js` file in that project folder in VS Code, type `findsales`, and press `Tab` or `Enter`.
+
+*Verification:* The full `async function findSalesFiles(folderName)` block expands at your cursor immediately.
+
+
+
+
+
+Assuming **"istat emmet"** is a typo for **"is that Emmet?"** (continuing from your question about whether the instructor was using Emmet): **no**, what makes a big block of code appear suddenly in a VS Code tutorial video is not Emmet—it is typically a **VS Code snippet**, **Copilot / AI autocomplete**, a **clipboard paste**, or a **video edit/jump cut**.
+
+### What Emmet Actually Does vs. Why It Isn't That
+
+Emmet is an abbreviation expander built into VS Code mainly for **HTML, CSS, and JSX** markup structure—not for generating full multi-line Node.js functions or logic blocks.
+
+- **What Emmet excels at:** Turning short structure shorthand into markup, such as `ul>li.item*3` into a list of three `<li>` elements, or `p` into `<p></p>` inside HTML/JSX/Pug files.
+
+- **Why it doesn't match sudden big code blocks:** Typing `findsales` or `async` in a `.js` file isn't expanding a CSS/HTML selector tree; when a multi-line block pops in at once, it's coming from a snippet, autocomplete suggestion, paste, or video cut.
+
+### How to Test Emmet in VS Code
+
+1. Open or create a `.html` file in VS Code.
+
+2. Type `ul>li*2` and press `Tab` or `Enter`.
+
+3. Confirm it expands into `<ul><li></li><li></li></ul>` with your cursor placed inside the tags.
+
+*(If by "istat" you meant a specific tool, extension, or command with a similar name rather than "is that", share the exact spelling or context and I will check it.)*
+
+
+
+Both are true: **Emmet is configurable** (via `settings.json` and custom `snippets.json`), **and** there are much cleaner ways to create and maintain VS Code snippets than hand-escaping JSON arrays.
+
+### 1. Can Emmet Be Configured in VS Code?
+
+Yes. While learning standard Emmet abbreviations (`ul>li*3`, `div.grid`) covers 95% of HTML/CSS use cases, you can customize Emmet in two ways:
+
+- **Enable Emmet in other languages** (`settings.json` -> `"emmet.includeLanguages"`), such as mapping `"javascript": "javascriptreact"` for JSX or `"pug": "html"`.
+
+- **Add custom Emmet abbreviations** by pointing `"emmet.extensionsPath"` to a folder containing a custom `snippets.json` file for HTML/CSS shorthands.
+
+*(Remember: Emmet only expands markup/CSS structures—it is not meant for multi-line Node.js functions.)*
+
+### 2. Easier Ways to Create & Maintain Snippets (Without Manual JSON Escaping)
+
+Writing multi-line code inside JSON string arrays (`"line 1",`, `"line 2",` with escaped `\"`) is tedious. Use either of these cleaner workflows instead:
+
+#### Option A: Use a VS Code Snippet Generator Extension (Fastest)
+
+Install an extension like **`wenfangdu.snippet-generator`** (or **`tahabasri.snippets`**):
+
+1. Write or select normal, clean JavaScript code directly in your editor.
+
+2. Press `Ctrl+Shift+P` -> run **Generate Snippet**.
+
+3. Enter a name, prefix, and description—the extension automatically escapes quotes, handles indentation, and copies the valid JSON block to your clipboard (or writes it straight to your `.code-snippets` file).
+
+#### Option B: Keep Clean `.js` Template Files and Build `.vscode/*.code-snippets` via a 10-Line Node Script
+
+Since you are already working in Node.js, you can store normal, readable `.js` files in a `snippets-src/` folder and generate `.vscode/project.code-snippets` automatically without ever touching escaped JSON strings:
+
+JavaScript
+
+```
+const fs = require("node:fs");
+const path = require("node:path");
+
+const srcDir = path.join(__dirname, "snippets-src");
+const outFile = path.join(__dirname, ".vscode", "project.code-snippets");
+const snippets = {};
+
+for (const file of fs.readdirSync(srcDir)) {
+  if (!file.endsWith(".js")) continue;
+  const prefix = path.basename(file, ".js");
+  const lines = fs.readFileSync(path.join(srcDir, file), "utf8").split(/\r?\n/);
+  snippets[prefix] = {
+    scope: "javascript",
+    prefix,
+    body: lines,
+    description: `Snippet from ${file}`,
+  };
+}
+
+fs.mkdirSync(path.dirname(outFile), { recursive: true });
+fs.writeFileSync(outFile, JSON.stringify(snippets, null, 2));
+console.log("Updated", outFile);
+```
+
+### Verification
+
+1. Put any normal `.js` file (e.g., `snippets-src/findsales.js`) into `snippets-src/`.
+
+2. Run `node build-snippets.js` in your terminal.
+
+3. Open a `.js` file in VS Code, type `findsales`, and press `Tab` to verify the full unescaped code expands cleanly.
+
+
+
+----
+
+
+
+
+
+TypeScrip Crash Course
+
+chatgpt.com/c/6af238d2-1fec-83ed-ad4e-471f645c939c
+
+
+
+
+
+
+
+
+
+---
+
+When you do not upload a logo, the `<canvas>` export draws a `148x148` rounded rectangle and fits the text cleanly. When you upload `Unofficial...ogo_2.svg`, the SVG's internal `viewBox` aspect ratio causes `Math.max(badgeSize / natW, badgeSize / natH)` to calculate a narrower width than `148px` when drawn onto the canvas, producing the tall, narrow yellow shape seen in `banner(1).png`.
+
+Because your CSS already sizes `.badge img` to `width: 148px; height: 148px;` clipped to `border-radius: var(--badge-radius)`, drawing `loadedLogoImage` directly across `(badgeX, badgeY, badgeSize, badgeSize)` inside `ctx.roundRect()` + `ctx.clip()` matches the on-screen preview and keeps the text spacing intact.
+
+### Complete Updated `index6.html`
+
+Replace `index6.html` with this complete file:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customizable Banner Builder</title>
+  <style>
+    :root {
+      --accent-color: #3178c6;
+      --subtitle-gray: #6b7280;
+      --banner-bg: #ffffff;
+      --banner-pad-x: 36px;
+      --banner-pad-y: 28px;
+      --badge-radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background-color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding: var(--banner-pad-y) var(--banner-pad-x);
+      background-color: var(--banner-bg);
+      border-radius: 8px;
+      max-width: 100%;
+    }
+
+    .banner.dark-mode {
+      --banner-bg: #111827;
+      --subtitle-gray: #9ca3af;
+    }
+
+    .badge {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      background-color: var(--accent-color);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge.has-image {
+      background-color: transparent;
+    }
+
+    .badge img {
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-text {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      color: #ffffff;
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      user-select: none;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .title {
+      color: var(--accent-color);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--subtitle-gray);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .presets-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: #9ca3af;
+      background-color: #f9fafb;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      max-width: 920px;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .controls input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .controls input[type="file"] {
+      font-size: 13px;
+      max-width: 200px;
+    }
+
+    .controls input[type="color"] {
+      width: 36px;
+      height: 34px;
+      padding: 2px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .controls input[type="range"] {
+      width: 84px;
+      cursor: pointer;
+    }
+
+    .controls button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .controls button:hover {
+      opacity: 0.9;
+    }
+
+    .controls button.secondary {
+      background-color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div id="banner" class="banner">
+    <div id="badge" class="badge">
+      <span id="badge-label" class="badge-text">TS</span>
+    </div>
+    <div class="content">
+      <h1 id="banner-title" class="title">TypeScript Playground</h1>
+      <p id="banner-subtitle" class="subtitle">Open-source | Collaboration | Tutorial</p>
+    </div>
+  </div>
+
+  <div class="presets">
+    <span class="presets-label">Presets:</span>
+    <button type="button" class="preset-btn" data-preset="css">CSS</button>
+    <button type="button" class="preset-btn" data-preset="html">HTML</button>
+    <button type="button" class="preset-btn" data-preset="js">JS</button>
+    <button type="button" class="preset-btn" data-preset="ts">TS</button>
+    <button type="button" class="preset-btn" data-preset="php">PHP</button>
+  </div>
+
+  <div class="controls">
+    <label class="control-group">
+      <span>Logo File:</span>
+      <input id="input-logo-file" type="file" accept="image/*" />
+    </label>
+    <button id="reset-text-logo-btn" class="secondary" type="button">Use Text Logo</button>
+    <input id="input-badge" type="text" value="TS" maxlength="4" aria-label="Badge initials" />
+    <label class="control-group">
+      <span>Accent:</span>
+      <input id="input-color" type="color" value="#3178c6" aria-label="Accent color" />
+    </label>
+    <input id="input-title" type="text" value="TypeScript Playground" aria-label="Main title" />
+    <input id="input-subtitle" type="text" value="Open-source | Collaboration | Tutorial" aria-label="Subtitle" />
+    <label class="control-group">
+      <span>Padding X:</span>
+      <input id="input-pad-x" type="range" min="16" max="80" value="36" />
+      <span id="val-pad-x">36px</span>
+    </label>
+    <label class="control-group">
+      <span>Padding Y:</span>
+      <input id="input-pad-y" type="range" min="12" max="64" value="28" />
+      <span id="val-pad-y">28px</span>
+    </label>
+    <label class="control-group">
+      <span>Radius:</span>
+      <input id="input-radius" type="range" min="0" max="74" value="16" />
+      <span id="val-radius">16px</span>
+    </label>
+    <button id="dark-toggle-btn" class="secondary" type="button">Dark Mode: Off</button>
+    <button id="download-btn" type="button">Download PNG</button>
+  </div>
+
+  <script>
+    const PRESETS = {
+      css: {
+        badge: "CSS",
+        color: "#6b3fa0",
+        title: "CSS Resources",
+        subtitle: "Collaboration | Tutorial | Resources"
+      },
+      html: {
+        badge: "HTML",
+        color: "#e34f26",
+        title: "HTML5 Foundations",
+        subtitle: "Semantics | Accessibility | Structure"
+      },
+      js: {
+        badge: "JS",
+        color: "#d97706",
+        title: "JavaScript Notes",
+        subtitle: "ES Modules | DOM | Async Patterns"
+      },
+      ts: {
+        badge: "TS",
+        color: "#3178c6",
+        title: "TypeScript Playground",
+        subtitle: "Open-source | Collaboration | Tutorial"
+      },
+      php: {
+        badge: "PHP",
+        color: "#777bb4",
+        title: "PHP Backend Lab",
+        subtitle: "REST APIs | MySQL | Architecture"
+      }
+    };
+
+    const bannerEl = document.getElementById("banner");
+    const badgeEl = document.getElementById("badge");
+    const inputLogoFile = document.getElementById("input-logo-file");
+    const resetTextLogoBtn = document.getElementById("reset-text-logo-btn");
+    const inputBadge = document.getElementById("input-badge");
+    const inputColor = document.getElementById("input-color");
+    const inputTitle = document.getElementById("input-title");
+    const inputSubtitle = document.getElementById("input-subtitle");
+    const inputPadX = document.getElementById("input-pad-x");
+    const inputPadY = document.getElementById("input-pad-y");
+    const inputRadius = document.getElementById("input-radius");
+    const valPadX = document.getElementById("val-pad-x");
+    const valPadY = document.getElementById("val-pad-y");
+    const valRadius = document.getElementById("val-radius");
+    const darkToggleBtn = document.getElementById("dark-toggle-btn");
+    const bannerTitle = document.getElementById("banner-title");
+    const bannerSubtitle = document.getElementById("banner-subtitle");
+    const downloadBtn = document.getElementById("download-btn");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+
+    let uploadedImageDataUrl = null;
+    let loadedLogoImage = null;
+    let isDarkMode = false;
+
+    function renderTextLogo(text) {
+      uploadedImageDataUrl = null;
+      loadedLogoImage = null;
+      badgeEl.classList.remove("has-image");
+      badgeEl.innerHTML = "";
+
+      const span = document.createElement("span");
+      span.id = "badge-label";
+      span.className = "badge-text";
+      span.textContent = (text || "TS").toUpperCase();
+      badgeEl.appendChild(span);
+    }
+
+    function renderImageLogo(dataUrl) {
+      uploadedImageDataUrl = dataUrl;
+      badgeEl.classList.add("has-image");
+      badgeEl.innerHTML = "";
+
+      const img = document.createElement("img");
+      img.alt = "Custom logo";
+      img.onload = () => {
+        loadedLogoImage = img;
+      };
+      img.src = dataUrl;
+      badgeEl.appendChild(img);
+    }
+
+    function applyPreset(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+
+      inputLogoFile.value = "";
+      inputBadge.value = preset.badge;
+      inputColor.value = preset.color;
+      inputTitle.value = preset.title;
+      inputSubtitle.value = preset.subtitle;
+
+      document.documentElement.style.setProperty("--accent-color", preset.color);
+      bannerTitle.textContent = preset.title;
+      bannerSubtitle.textContent = preset.subtitle;
+      renderTextLogo(preset.badge);
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyPreset(btn.dataset.preset);
+      });
+    });
+
+    inputLogoFile.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (loadEvent) => {
+        renderImageLogo(loadEvent.target.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetTextLogoBtn.addEventListener("click", () => {
+      inputLogoFile.value = "";
+      renderTextLogo(inputBadge.value);
+    });
+
+    inputBadge.addEventListener("input", (event) => {
+      inputLogoFile.value = "";
+      renderTextLogo(event.target.value);
+    });
+
+    inputColor.addEventListener("input", (event) => {
+      document.documentElement.style.setProperty("--accent-color", event.target.value);
+    });
+
+    inputTitle.addEventListener("input", (event) => {
+      bannerTitle.textContent = event.target.value;
+    });
+
+    inputSubtitle.addEventListener("input", (event) => {
+      bannerSubtitle.textContent = event.target.value;
+    });
+
+    inputPadX.addEventListener("input", (event) => {
+      const px = `${event.target.value}px`;
+      document.documentElement.style.setProperty("--banner-pad-x", px);
+      valPadX.textContent = px;
+    });
+
+    inputPadY.addEventListener("input", (event) => {
+      const px = `${event.target.value}px`;
+      document.documentElement.style.setProperty("--banner-pad-y", px);
+      valPadY.textContent = px;
+    });
+
+    inputRadius.addEventListener("input", (event) => {
+      const px = `${event.target.value}px`;
+      document.documentElement.style.setProperty("--badge-radius", px);
+      valRadius.textContent = px;
+    });
+
+    darkToggleBtn.addEventListener("click", () => {
+      isDarkMode = !isDarkMode;
+      bannerEl.classList.toggle("dark-mode", isDarkMode);
+      darkToggleBtn.textContent = isDarkMode ? "Dark Mode: On" : "Dark Mode: Off";
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const scale = 2;
+      const paddingX = Number(inputPadX.value) || 36;
+      const paddingY = Number(inputPadY.value) || 28;
+      const badgeRadius = Number(inputRadius.value) || 0;
+      const badgeSize = 148;
+      const gap = 28;
+      const rightBuffer = 48;
+      const accentColor = inputColor.value || "#3178c6";
+      const bgColor = isDarkMode ? "#111827" : "#ffffff";
+      const subtitleColor = isDarkMode ? "#9ca3af" : "#6b7280";
+      const titleText = bannerTitle.textContent || "";
+      const subtitleText = bannerSubtitle.textContent || "";
+      const badgeText = (inputBadge.value || "TS").toUpperCase();
+
+      const fontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+      const measureCanvas = document.createElement("canvas");
+      const measureCtx = measureCanvas.getContext("2d");
+
+      measureCtx.font = `800 42px ${fontStack}`;
+      const titleWidth = measureCtx.measureText(titleText).width;
+
+      measureCtx.font = `400 24px ${fontStack}`;
+      const subtitleWidth = measureCtx.measureText(subtitleText).width;
+
+      const textBlockWidth = Math.max(titleWidth, subtitleWidth);
+      const totalWidth = Math.ceil(paddingX + badgeSize + gap + textBlockWidth + rightBuffer);
+      const totalHeight = paddingY * 2 + badgeSize;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = totalWidth * scale;
+      canvas.height = totalHeight * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, totalWidth, totalHeight);
+
+      const badgeX = paddingX;
+      const badgeY = paddingY;
+
+      if (uploadedImageDataUrl && loadedLogoImage) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(badgeX, badgeY, badgeSize, badgeSize, badgeRadius);
+        ctx.clip();
+        ctx.drawImage(loadedLogoImage, badgeX, badgeY, badgeSize, badgeSize);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = accentColor;
+        ctx.beginPath();
+        ctx.roundRect(badgeX, badgeY, badgeSize, badgeSize, badgeRadius);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 72px ${fontStack}`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(badgeText, badgeX + badgeSize - 14, badgeY + badgeSize - 8);
+      }
+
+      const textX = badgeX + badgeSize + gap;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+
+      ctx.fillStyle = accentColor;
+      ctx.font = `800 42px ${fontStack}`;
+      ctx.fillText(titleText, textX, badgeY + 74);
+
+      ctx.fillStyle = subtitleColor;
+      ctx.font = `400 24px ${fontStack}`;
+      ctx.fillText(subtitleText, textX, badgeY + 112);
+
+      const link = document.createElement("a");
+      link.download = "banner.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
+```
+
+### How to Test and Verify Step by Step
+
+1. **Save and Reload index6.html:** 30 sec.
+   Replace `index6.html` with the code above and refresh `[http://127.0.0.1:5500/index6.html](http://127.0.0.1:5500/index6.html)` in Firefox Developer Edition.
+   *Verification:* The banner preview renders with `"TS"` and `"TypeScript Playground"` without errors in the Console tab.
+
+2. **Upload Your Logo and Click Download PNG:** 30 sec.
+   Select your JS logo file via **Browse...** and click **Download PNG**.
+   *Verification:* A new `banner.png` downloads to your Downloads folder.
+
+3. **Inspect Exported PNG in Gwenview:** 30 sec.
+   Open the newly downloaded `banner.png` in Gwenview.
+   *Verification:* The badge is a full `148x148` square with matching rounded corners rather than a narrow vertical strip, and the full subtitle text fits inside the right margin.
+
+
+
+---
+
+----
+
+
+
+
+
+Con ese detalle (**diseño minimalista, pantalla dividida en dos partes —explicación a un lado y editor/resultado al otro—, sin registro y con enfoque práctico**), las que encajan casi al milímetro son estas:
+
+### 1. **Scrimba — Learn CSS / HTML & CSS (`scrimba.com`)**
+
+- **Diseño:** Pantalla dividida en dos paneles muy limpia y minimalista (explicación + editor de código interactivo con vista previa en vivo).
+
+- **Dinámica:** Te explican, pausan y te piden resolver el ejercicio/pregunta directamente sobre el código, y tiene cursos gratuitos con certificado. (Aunque hoy pide cuenta para guardar progreso, muchos de sus tutoriales libres se podían abrir directo).
+
+### 2. **CSS Tutorial / Learn HTML & CSS (`learn-html.org` / `htmldog.com` / `css-tutorial` en GitHub Pages)**
+
+- **Diseño:** Proyectos *open source* alojados en GitHub Pages con estética ultra minimalista: barra o columna de lección + bloque práctico/pregunta.
+
+- **Dinámica:** Cero registro, vas avanzando por capítulos cortos y resolviendo el ejercicio o pregunta al final de cada lección.
+
+### 3. **Codecademy antiguo / FreeCodeCamp Legacy o clones *open source* (como `freeCodeCamp` / `The Odin Project` / `Desafío Latam` / `Ada` / `Frontend Mentor`)**
+
+- **Diseño:** El formato clásico de **2 columnas** (izquierda: teoría + consigna/pregunta; derecha: código/preview) nació justamente en proyectos *open source* educativos hechos por desarrolladores.
+
+### 4. **Educative / Programiz / W3Schools Spaces / MDN Playground**
+
+- **Programiz (`programiz.com`):** Muy minimalista, dividido en dos partes, sin registro para practicar y con certificaciones.
+
+- **W3Schools (`[w3schools.com/css](https://w3schools.com/css)`):** Tiene **"css"** en la URL, dividido en explicación + *"Try it Yourself"* (pantalla partida en dos), sin registro para estudiar y con opción de examen/certificado.
+
+### 5. **Proyectos *open source* de un solo desarrollador en GitHub (`*.github.io` / `*.netlify.app` / `*.vercel.app`)**
+
+Hay varios desarrolladores que publicaron mini-plataformas *open source* con dominios tipo `learn-css...`, `css-course...` o `css-mastery...` hechas en React/Vue/Svelte con:
+
+- **Panel izquierdo:** lección corta en Markdown + pregunta/reto al final.
+
+- **Panel derecho:** editor CSS en vivo con vista previa.
+
+- **Final:** generador automático de diploma en PDF/imagen poniendo tu nombre (sin registro ni base de datos, todo en el navegador).
+
+¿Recuerdas si estaba en **inglés o en español**, o si el certificado se descargaba poniendo solo tu nombre al final sin crear cuenta?
+
+
+
+
+
+[Learn HTML - Free Interactive HTML Tutorial](https://learn-html.org/)[Learn HTML - Free Interactive HTML Tutorial](https://learn-html.org/)
+
+
+
+https://internetingishard.netlify.app/html-and-css/
+
+[HTML, CSS, and JavaScript Tutorials, References, and Articles | HTML Dog](https://htmldog.com/)
+
+
+
+[GitHub - cassidoo/HTML-CSS-Tutorial: Tutorial for HTML and CSS · GitHub](https://github.com/cassidoo/HTML-CSS-Tutorial)
+
+
+
+[GitHub - Furkan-Gulsen/HTML-CSS-JAVASCRIPT: HTML-CSS-JAVASCRIPT · GitHub](https://github.com/Furkan-Gulsen/HTML-CSS-JAVASCRIPT)
+
+
+
+  
